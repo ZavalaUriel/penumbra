@@ -40,11 +40,35 @@ func _initialize() -> void:
 			for arma in Armas.ORDEN:
 				if banderas.contains(arma):
 					juego.dar_arma(arma, 10, 10)
+			if banderas.contains("espera"):
+				await create_timer(3.5, true, false, true).timeout
+			if banderas.contains("inmune"):
+				aurora.invulnerable = 1000.0
+			if banderas.contains("jefe"):
+				var m = current_scene.get_node("Matriarca")
+				m.activar()
+				await create_timer(2.5, true, false, true).timeout
+				if banderas.contains("fase2"):
+					m.recibir_dano(31, aurora.global_position)
+					await create_timer(2.0, true, false, true).timeout
+			if banderas.contains("caja"):
+				var caja = load("res://scenes/caja_suerte.tscn").instantiate()
+				caja.position = aurora.global_position + Vector3(0, 0, -2.5)
+				current_scene.add_child(caja)
+				await create_timer(0.6, true, false, true).timeout
+				caja.abrir()
+				await create_timer(0.5, true, false, true).timeout
 			if banderas.contains("disparar"):
 				await create_timer(0.6, true, false, true).timeout
 				aurora.disparar()
 				await create_timer(0.03, true, false, true).timeout
 		var segundos := float(p[5]) if p.size() > 5 else 1.0
+		if banderas == "saltar":
+			var esc := InputEventAction.new()
+			esc.action = "ui_cancel"
+			esc.pressed = true
+			Input.parse_input_event(esc)
+			await create_timer(0.5, true, false, true).timeout
 		if banderas.begins_with("avanzar"):
 			for i in int(banderas.substr(7)):
 				var ev := InputEventAction.new()

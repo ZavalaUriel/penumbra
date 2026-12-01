@@ -18,10 +18,26 @@ const CONTROLES := [
 ]
 
 
+const CONTROLES_TACTILES := [
+	["Joystick izquierdo", "Moverse"],
+	["Arrastrar a la derecha", "Mover la cámara"],
+	["Saltar", "Saltar (doble salto con el Amuleto)"],
+	["Disparar", "Disparar (mantener en armas automáticas)"],
+	["Apuntar", "Un toque apunta con mira, otro deja de apuntar"],
+	["Recargar", "Recargar"],
+	["Arma", "Cambiar de arma"],
+	["Vista", "Primera / tercera persona"],
+	["Usar", "Vida extra, caja de la suerte"],
+	["Munición", "Comprar munición en el santuario"],
+	["II (arriba)", "Pausa"],
+]
+
+
 static func llenar(tabla: GridContainer) -> void:
 	for hijo in tabla.get_children():
 		hijo.queue_free()
-	for fila in CONTROLES:
+	var lista: Array = CONTROLES_TACTILES if ControlesTactiles.disponible() else CONTROLES
+	for fila in lista:
 		for i in 2:
 			var etiqueta := Label.new()
 			etiqueta.text = fila[i]

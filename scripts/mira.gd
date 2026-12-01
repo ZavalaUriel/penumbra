@@ -35,13 +35,13 @@ func _draw() -> void:
 	var c := size * 0.5
 	var color := Color(1, 1, 1, 0.9)
 	var sombra := Color(0, 0, 0, 0.6)
-	var largo := 9.0
+	var largo := 12.0
 	if visible:
 		for d in [Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN]:
 			var a: Vector2 = c + d * separacion
 			var b: Vector2 = c + d * (separacion + largo)
-			draw_line(a, b, sombra, 4.0)
-			draw_line(a, b, color, 2.0)
+			draw_line(a, b, sombra, 5.0)
+			draw_line(a, b, color, 2.5)
 		draw_circle(c, 2.2, sombra)
 		draw_circle(c, 1.4, color)
 	if _impacto > 0.0:

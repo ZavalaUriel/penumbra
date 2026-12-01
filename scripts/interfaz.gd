@@ -164,7 +164,7 @@ func _resaltar(control: Control) -> void:
 
 
 func _encolar_dialogo(quien: String, texto: String) -> void:
-	_dialogos.append([quien, texto])
+	_dialogos.append([quien, Juego.texto_controles(texto)])
 
 
 func _actualizar_salud(salud: int) -> void:
@@ -185,6 +185,7 @@ func _actualizar_salud(salud: int) -> void:
 
 
 func _mostrar_aviso(texto: String) -> void:
+	texto = Juego.texto_controles(texto)
 	aviso.text = texto
 	aviso.modulate.a = 1.0
 	if _tween_aviso:
@@ -195,6 +196,7 @@ func _mostrar_aviso(texto: String) -> void:
 
 
 func _mostrar_interaccion(texto: String) -> void:
+	texto = Juego.texto_controles(texto)
 	texto_interaccion.text = texto
 	interaccion.visible = texto != ""
 

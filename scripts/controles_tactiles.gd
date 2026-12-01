@@ -20,6 +20,7 @@ const BOTONES := [
 	["Arma", "cambiar_arma", Vector2(-215, -440), 38.0],
 	["Usar", "interactuar", Vector2(-380, -190), 40.0],
 	["Vista", "vista", Vector2(-75, -500), 32.0],
+	["Munición", "comprar_municion", Vector2(-380, -300), 36.0],
 ]
 
 var _dedo_joystick := -1
@@ -31,7 +32,7 @@ var _fuente: Font
 
 
 static func disponible() -> bool:
-	return DisplayServer.is_touchscreen_available() or OS.has_feature("mobile") \
+	return DisplayServer.is_touchscreen_available() or OS.has_feature("mobile") or OS.get_name() == "Android" \
 			or "tactil" in OS.get_cmdline_user_args()
 
 
@@ -104,7 +105,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _presionar(accion: String, presionado: bool) -> void:
-	if accion in ["pausa", "vista", "recargar", "cambiar_arma", "interactuar"]:
+	if accion in ["pausa", "vista", "recargar", "cambiar_arma", "interactuar", "comprar_municion"]:
 		# Estas acciones se leen como eventos (_unhandled_input), así que se envían como tales
 		if presionado:
 			var ev := InputEventAction.new()

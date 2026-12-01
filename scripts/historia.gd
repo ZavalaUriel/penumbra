@@ -206,7 +206,16 @@ func _crear_interfaz() -> void:
 	_texto.add_theme_font_size_override("font_size", 22)
 	caja.add_child(_texto)
 	_ayuda = Label.new()
-	_ayuda.text = "Enter / Espacio: continuar     Esc: saltar"
+	_ayuda.text = "Toca la pantalla para continuar" if Juego.tactil else "Enter / Espacio: continuar     Esc: saltar"
+	if Juego.tactil:
+		var saltar := Button.new()
+		saltar.text = "Saltar historia"
+		saltar.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		saltar.offset_left = -220
+		saltar.offset_top = 20
+		saltar.offset_right = -20
+		saltar.pressed.connect(_terminar)
+		add_child(saltar)
 	_ayuda.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	_ayuda.offset_left = -360
 	_ayuda.offset_top = -32
@@ -227,8 +236,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pausa"):
 		_terminar()
 	elif event.is_action_pressed("ui_accept") or event.is_action_pressed("saltar") \
-			or event.is_action_pressed("atacar") \
-			or (event is InputEventScreenTouch and event.pressed):
+			or event.is_action_pressed("atacar"):  # en el teléfono, el toque llega como clic
 		if _tween_texto and _tween_texto.is_running():
 			_tween_texto.kill()
 			_texto.visible_ratio = 1.0

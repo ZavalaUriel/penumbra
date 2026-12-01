@@ -67,6 +67,7 @@ var armas := {}
 var municion := {}
 var arma_actual := "pistola"
 var capitulo_guardado := 0  # último capítulo alcanzado, para «Continuar»
+var tactil := false  # true en teléfonos y tabletas: los textos muestran los botones en pantalla
 var historia_clave := ""  # qué historia muestra la escena de historia
 var _tras_historia := -1  # nivel que se carga al terminar la historia (-1 = menú)
 
@@ -79,6 +80,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_cargar_record()
 	_cargar_progreso()
+	tactil = ControlesTactiles.disponible()
 	# Capa negra para las transiciones entre escenas
 	var capa := CanvasLayer.new()
 	capa.layer = 100
@@ -272,6 +274,29 @@ func congelar_impacto(duracion: float) -> void:
 	Engine.time_scale = 0.05
 	await get_tree().create_timer(duracion, true, false, true).timeout
 	Engine.time_scale = 1.0
+
+
+# ---------------- Textos según el dispositivo ----------------
+
+# En pantalla táctil, las indicaciones de teclado se cambian por los botones en pantalla
+const TEXTOS_TACTILES := [
+	["¡salta con Espacio! Si mantienes la tecla, saltarás más alto.", "¡toca «Saltar»! Si lo mantienes presionado, saltarás más alto."],
+	["Apunta con el clic derecho y dispara con el izquierdo.", "Toca «Apuntar» para ver la mira y luego «Disparar»."],
+	["recarga con R", "recarga con el botón «Recargar»"],
+	["una vida extra (E) y con 8, munición (F)", "una vida extra («Usar») y con 8, munición («Munición»)"],
+	["Presiona Espacio otra vez en el aire.", "Toca «Saltar» otra vez en el aire."],
+	["[E]", "[Usar]"],
+	["[F]", "[Munición]"],
+]
+
+
+## Cambia las indicaciones de teclado por las de los botones táctiles cuando hace falta.
+func texto_controles(texto: String) -> String:
+	if not tactil:
+		return texto
+	for par in TEXTOS_TACTILES:
+		texto = texto.replace(par[0], par[1])
+	return texto
 
 
 # ---------------- Armas y munición ----------------
