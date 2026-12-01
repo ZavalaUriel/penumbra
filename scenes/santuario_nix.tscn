@@ -1,0 +1,173 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/santuario_nix.gd" id="1_1ro24"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hcv7o"]
+height = 3.0
+radius = 2.4
+
+[sub_resource type="Gradient" id="Gradient_io33g"]
+colors = PackedColorArray(0.55, 0.58, 0.62, 1, 0.8, 0.82, 0.85, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_e1kn2"]
+seed = 38
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ndoet"]
+noise = SubResource("FastNoiseLite_e1kn2")
+color_ramp = SubResource("Gradient_io33g")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_nlj3n"]
+noise = SubResource("FastNoiseLite_e1kn2")
+seamless = true
+as_normal_map = true
+bump_strength = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_srcbx"]
+albedo_texture = SubResource("NoiseTexture2D_ndoet")
+roughness = 0.8
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_nlj3n")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r1tlh"]
+top_radius = 1.1
+bottom_radius = 1.25
+height = 0.5
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3dyx0"]
+top_radius = 0.3
+bottom_radius = 0.4
+height = 1.0
+radial_segments = 12
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_j7fut"]
+height = 0.5
+radius = 1.25
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_khkcl"]
+height = 1.0
+radius = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lm0f0"]
+albedo_color = Color(0.4, 0.85, 1, 1)
+emission_enabled = true
+emission = Color(0.4, 0.85, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_nmpxg"]
+inner_radius = 0.95
+outer_radius = 1.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3j15q"]
+albedo_color = Color(0.45, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0.45, 0.9, 1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r2ocv"]
+top_radius = 0.0
+bottom_radius = 0.3
+height = 0.55
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_e75bh"]
+top_radius = 0.0
+bottom_radius = 0.3
+height = 0.55
+radial_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dmjam"]
+shading_mode = 0
+albedo_color = Color(0.5, 0.9, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_lbv7e"]
+material = SubResource("StandardMaterial3D_dmjam")
+radius = 0.04
+height = 0.08
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="Curve_4o0lu"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="SantuarioNix" type="Area3D" unique_id=1667940124]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_1ro24")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=226582727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("CylinderShape3D_hcv7o")
+
+[node name="Base" type="StaticBody3D" parent="." unique_id=1852365637]
+
+[node name="Escalon" type="MeshInstance3D" parent="Base" unique_id=1720530875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+material_override = SubResource("StandardMaterial3D_srcbx")
+mesh = SubResource("CylinderMesh_r1tlh")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Base" unique_id=1785429364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_srcbx")
+mesh = SubResource("CylinderMesh_3dyx0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Base" unique_id=310030833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("CylinderShape3D_j7fut")
+
+[node name="@CollisionShape3D@2" type="CollisionShape3D" parent="Base" unique_id=1452796767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_khkcl")
+
+[node name="Runas" type="MeshInstance3D" parent="." unique_id=947426705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+material_override = SubResource("StandardMaterial3D_lm0f0")
+mesh = SubResource("TorusMesh_nmpxg")
+
+[node name="Cristal" type="Node3D" parent="." unique_id=1776644934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+
+[node name="Arriba" type="MeshInstance3D" parent="Cristal" unique_id=1712980721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+material_override = SubResource("StandardMaterial3D_3j15q")
+mesh = SubResource("CylinderMesh_r2ocv")
+
+[node name="Abajo" type="MeshInstance3D" parent="Cristal" unique_id=2069019248]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -0.27, 0)
+material_override = SubResource("StandardMaterial3D_3j15q")
+mesh = SubResource("CylinderMesh_e75bh")
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1775024211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+light_color = Color(0.45, 0.85, 1, 1)
+light_energy = 2.0
+omni_range = 6.0
+
+[node name="Chispas" type="CPUParticles3D" parent="." unique_id=1277164999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+amount = 20
+lifetime = 1.4
+mesh = SubResource("SphereMesh_lbv7e")
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 1, 0)
+spread = 30.0
+gravity = Vector3(0, 0.6, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.5
+scale_amount_curve = SubResource("Curve_4o0lu")
+
+[node name="Letrero" type="Label3D" parent="." unique_id=1704085077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(0.7, 0.95, 1, 1)
+text = "Santuario de Nix"
+font_size = 48
+outline_size = 10

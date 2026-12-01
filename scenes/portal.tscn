@@ -1,0 +1,159 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/portal.gd" id="1_v0xau"]
+
+[sub_resource type="Gradient" id="Gradient_1ffj6"]
+colors = PackedColorArray(0.5, 0.45, 0.5, 1, 0.78, 0.74, 0.76, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jr6l0"]
+seed = 100
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_d4jfq"]
+noise = SubResource("FastNoiseLite_jr6l0")
+color_ramp = SubResource("Gradient_1ffj6")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dyed0"]
+noise = SubResource("FastNoiseLite_jr6l0")
+seamless = true
+as_normal_map = true
+bump_strength = 5.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ckw30"]
+albedo_texture = SubResource("NoiseTexture2D_d4jfq")
+roughness = 0.85
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_dyed0")
+uv1_scale = Vector3(0.35, 0.35, 0.35)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_4pvrx"]
+size = Vector3(6, 0.3, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i0ytf"]
+size = Vector3(6, 0.3, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frqps"]
+size = Vector3(0.9, 5, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5yude"]
+size = Vector3(0.9, 5, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e5sgc"]
+size = Vector3(0.9, 5, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11dha"]
+size = Vector3(0.9, 5, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hay7w"]
+size = Vector3(5.8, 0.9, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_33yj3"]
+size = Vector3(5.8, 0.9, 1.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ybu0s"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.3, 0.08, 0.45, 0.85)
+emission_enabled = true
+emission = Color(0.3, 0.08, 0.45, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_h50eh"]
+size = Vector3(3.7, 4.9, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f7pif"]
+size = Vector3(3.6, 4.8, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kjyi5"]
+shading_mode = 0
+albedo_color = Color(1, 0.85, 0.45, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_7typk"]
+material = SubResource("StandardMaterial3D_kjyi5")
+radius = 0.05
+height = 0.1
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="Curve_q44n4"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Portal" type="Node3D" unique_id=1667309991]
+script = ExtResource("1_v0xau")
+
+[node name="Base" type="StaticBody3D" parent="." unique_id=598260965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Base" unique_id=1982881934]
+material_override = SubResource("StandardMaterial3D_ckw30")
+mesh = SubResource("BoxMesh_4pvrx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Base" unique_id=294186923]
+shape = SubResource("BoxShape3D_i0ytf")
+
+[node name="PilarIzq" type="StaticBody3D" parent="." unique_id=315607825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 2.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PilarIzq" unique_id=1865726345]
+material_override = SubResource("StandardMaterial3D_ckw30")
+mesh = SubResource("BoxMesh_frqps")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PilarIzq" unique_id=392390167]
+shape = SubResource("BoxShape3D_5yude")
+
+[node name="PilarDer" type="StaticBody3D" parent="." unique_id=745085868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 2.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PilarDer" unique_id=1019262812]
+material_override = SubResource("StandardMaterial3D_ckw30")
+mesh = SubResource("BoxMesh_e5sgc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PilarDer" unique_id=1472251712]
+shape = SubResource("BoxShape3D_11dha")
+
+[node name="Dintel" type="StaticBody3D" parent="." unique_id=1128837599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Dintel" unique_id=1593248073]
+material_override = SubResource("StandardMaterial3D_ckw30")
+mesh = SubResource("BoxMesh_hay7w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dintel" unique_id=265584355]
+shape = SubResource("BoxShape3D_33yj3")
+
+[node name="Superficie" type="MeshInstance3D" parent="." unique_id=1120291752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+material_override = SubResource("StandardMaterial3D_ybu0s")
+mesh = SubResource("BoxMesh_h50eh")
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1341376868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 1)
+light_color = Color(0.5, 0.2, 0.8, 1)
+light_energy = 2.0
+omni_range = 8.0
+
+[node name="Entrada" type="Area3D" parent="." unique_id=95331000]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entrada" unique_id=1057824509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("BoxShape3D_f7pif")
+
+[node name="Remolino" type="CPUParticles3D" parent="." unique_id=751458965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0.2)
+amount = 40
+lifetime = 1.5
+mesh = SubResource("SphereMesh_7typk")
+emission_shape = 3
+emission_box_extents = Vector3(1.6, 2.2, 0.1)
+direction = Vector3(0, 0, 1)
+spread = 30.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.5
+scale_amount_curve = SubResource("Curve_q44n4")

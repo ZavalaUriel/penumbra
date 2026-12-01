@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/recolectable.gd" id="1_n646j"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_462wp"]
+radius = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j3l4d"]
+albedo_color = Color(1, 0.8, 0.35, 1)
+emission_enabled = true
+emission = Color(1, 0.8, 0.35, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vl3su"]
+top_radius = 0.0
+bottom_radius = 0.28
+height = 0.5
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4kp57"]
+top_radius = 0.0
+bottom_radius = 0.28
+height = 0.5
+radial_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5cp2y"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.85, 0.5, 0.15)
+
+[sub_resource type="SphereMesh" id="SphereMesh_7i7iv"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ttgpo"]
+shading_mode = 0
+albedo_color = Color(1, 0.9, 0.5, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_j5pp0"]
+material = SubResource("StandardMaterial3D_ttgpo")
+radius = 0.04
+height = 0.08
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="Curve_enbvl"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Eco" type="Area3D" unique_id=2044621975]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_n646j")
+tipo = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=881395245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_462wp")
+
+[node name="Visual" type="Node3D" parent="." unique_id=231673711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Arriba" type="MeshInstance3D" parent="Visual" unique_id=1970360197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+material_override = SubResource("StandardMaterial3D_j3l4d")
+mesh = SubResource("CylinderMesh_vl3su")
+
+[node name="Abajo" type="MeshInstance3D" parent="Visual" unique_id=1354315031]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -0.25, 0)
+material_override = SubResource("StandardMaterial3D_j3l4d")
+mesh = SubResource("CylinderMesh_4kp57")
+
+[node name="Halo" type="MeshInstance3D" parent="Visual" unique_id=1271319914]
+material_override = SubResource("StandardMaterial3D_5cp2y")
+mesh = SubResource("SphereMesh_7i7iv")
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1755267435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+light_color = Color(1, 0.8, 0.45, 1)
+light_energy = 1.5
+omni_range = 4.5
+
+[node name="Chispas" type="CPUParticles3D" parent="." unique_id=412740419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+amount = 12
+lifetime = 1.4
+mesh = SubResource("SphereMesh_j5pp0")
+emission_shape = 1
+emission_sphere_radius = 0.6
+direction = Vector3(0, 1, 0)
+spread = 30.0
+gravity = Vector3(0, 0.3, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.5
+scale_amount_curve = SubResource("Curve_enbvl")

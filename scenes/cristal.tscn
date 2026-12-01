@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/recolectable.gd" id="1_hhivp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qjblc"]
+radius = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lnv63"]
+albedo_color = Color(0.45, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0.45, 0.9, 1, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rs2wp"]
+top_radius = 0.0
+bottom_radius = 0.16
+height = 0.28
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7s6mi"]
+top_radius = 0.0
+bottom_radius = 0.16
+height = 0.28
+radial_segments = 6
+
+[node name="Cristal" type="Area3D" unique_id=2071897915]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_hhivp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=538077529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("SphereShape3D_qjblc")
+
+[node name="Visual" type="Node3D" parent="." unique_id=884346254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+
+[node name="Arriba" type="MeshInstance3D" parent="Visual" unique_id=751496154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+material_override = SubResource("StandardMaterial3D_lnv63")
+mesh = SubResource("CylinderMesh_rs2wp")
+
+[node name="Abajo" type="MeshInstance3D" parent="Visual" unique_id=106946121]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -0.14, 0)
+material_override = SubResource("StandardMaterial3D_lnv63")
+mesh = SubResource("CylinderMesh_7s6mi")

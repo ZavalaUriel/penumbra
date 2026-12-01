@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/plataforma_movil.gd" id="1_g5r2e"]
+
+[sub_resource type="Gradient" id="Gradient_mc612"]
+colors = PackedColorArray(0.35, 0.4, 0.45, 1, 0.6, 0.65, 0.7, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_eo76q"]
+seed = 272
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_anc57"]
+noise = SubResource("FastNoiseLite_eo76q")
+color_ramp = SubResource("Gradient_mc612")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lbya2"]
+noise = SubResource("FastNoiseLite_eo76q")
+seamless = true
+as_normal_map = true
+bump_strength = 4.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_38pbk"]
+albedo_texture = SubResource("NoiseTexture2D_anc57")
+roughness = 0.8
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_lbya2")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_os8hp"]
+size = Vector3(3, 0.5, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_553qg"]
+albedo_color = Color(0.4, 0.9, 0.8, 1)
+emission_enabled = true
+emission = Color(0.4, 0.9, 0.8, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_hwyj5"]
+size = Vector3(3.06, 0.08, 3.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cgje7"]
+size = Vector3(3, 0.5, 3)
+
+[node name="PlataformaMovil" type="AnimatableBody3D" unique_id=522138717]
+script = ExtResource("1_g5r2e")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1494739596]
+material_override = SubResource("StandardMaterial3D_38pbk")
+mesh = SubResource("BoxMesh_os8hp")
+
+[node name="Runas" type="MeshInstance3D" parent="." unique_id=1276709055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+material_override = SubResource("StandardMaterial3D_553qg")
+mesh = SubResource("BoxMesh_hwyj5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1197567761]
+shape = SubResource("BoxShape3D_cgje7")

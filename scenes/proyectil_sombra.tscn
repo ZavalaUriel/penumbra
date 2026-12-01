@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/proyectil_sombra.gd" id="1_proy"]
+
+[sub_resource type="SphereShape3D" id="Forma"]
+radius = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Material"]
+shading_mode = 0
+albedo_color = Color(1, 0.2, 0.45, 1)
+
+[sub_resource type="SphereMesh" id="Malla"]
+material = SubResource("Material")
+radius = 0.28
+height = 0.56
+radial_segments = 12
+rings = 6
+
+[node name="ProyectilSombra" type="Area3D"]
+script = ExtResource("1_proy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Forma")
+
+[node name="Malla" type="MeshInstance3D" parent="."]
+mesh = SubResource("Malla")
+cast_shadow = 0
+
+[node name="Luz" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.2, 0.45, 1)
+light_energy = 1.5
+omni_range = 3.0

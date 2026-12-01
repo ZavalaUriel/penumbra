@@ -1,0 +1,536 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interfaz.gd" id="1_ohbth"]
+[ext_resource type="Texture2D" path="res://ui/corazon_lleno.png" id="2_78brf"]
+[ext_resource type="Texture2D" path="res://ui/icono_vida.png" id="3_or8ig"]
+[ext_resource type="Texture2D" path="res://ui/icono_cristal.png" id="4_uqei7"]
+[ext_resource type="Texture2D" path="res://ui/icono_eco.png" id="5_henq7"]
+[ext_resource type="Texture2D" path="res://ui/mira.png" id="6_5phcv"]
+
+[node name="Interfaz" type="CanvasLayer" unique_id=578568713]
+script = ExtResource("1_ohbth")
+
+[node name="HUD" type="Control" parent="." unique_id=2034132048]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="PanelVida" type="PanelContainer" parent="HUD" unique_id=1600781623]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 16.0
+offset_bottom = 16.0
+
+[node name="Filas" type="VBoxContainer" parent="HUD/PanelVida" unique_id=1982780690]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Corazones" type="HBoxContainer" parent="HUD/PanelVida/Filas" unique_id=679769744]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Corazon1" type="TextureRect" parent="HUD/PanelVida/Filas/Corazones" unique_id=359906980]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_78brf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Corazon2" type="TextureRect" parent="HUD/PanelVida/Filas/Corazones" unique_id=676455013]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_78brf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Corazon3" type="TextureRect" parent="HUD/PanelVida/Filas/Corazones" unique_id=318362064]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_78brf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FilaVidas" type="HBoxContainer" parent="HUD/PanelVida/Filas" unique_id=2140268006]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IconoVida" type="TextureRect" parent="HUD/PanelVida/Filas/FilaVidas" unique_id=866354923]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_or8ig")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Vidas" type="Label" parent="HUD/PanelVida/Filas/FilaVidas" unique_id=878813622]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.92, 0.75, 1)
+text = "x 3"
+
+[node name="PanelDatos" type="PanelContainer" parent="HUD" unique_id=59791039]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 16.0
+grow_horizontal = 0
+
+[node name="Filas" type="VBoxContainer" parent="HUD/PanelDatos" unique_id=1230954244]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Puntaje" type="Label" parent="HUD/PanelDatos/Filas" unique_id=821086054]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.98, 0.8, 0.45, 1)
+text = "Puntaje  000000"
+
+[node name="FilaCristales" type="HBoxContainer" parent="HUD/PanelDatos/Filas" unique_id=1353615411]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IconoCristal" type="TextureRect" parent="HUD/PanelDatos/Filas/FilaCristales" unique_id=1606857477]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_uqei7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cristales" type="Label" parent="HUD/PanelDatos/Filas/FilaCristales" unique_id=4271288]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.7, 0.95, 1, 1)
+text = "x 0"
+
+[node name="FilaEcos" type="HBoxContainer" parent="HUD/PanelDatos/Filas" unique_id=265080269]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IconoEco" type="TextureRect" parent="HUD/PanelDatos/Filas/FilaEcos" unique_id=1797113547]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_henq7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ecos" type="Label" parent="HUD/PanelDatos/Filas/FilaEcos" unique_id=1710113601]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.88, 0.6, 1)
+text = "0 / 5"
+
+[node name="Mira" type="TextureRect" parent="HUD" unique_id=1580722626]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+texture = ExtResource("6_5phcv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Aviso" type="Label" parent="HUD" unique_id=179193288]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 120.0
+offset_bottom = 160.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 1
+
+[node name="Titulo" type="Label" parent="HUD" unique_id=1591830301]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -150.0
+offset_bottom = -80.0
+theme_override_font_sizes/font_size = 46
+theme_override_colors/font_color = Color(0.98, 0.8, 0.45, 1)
+theme_override_constants/outline_size = 12
+horizontal_alignment = 1
+
+[node name="Interaccion" type="PanelContainer" parent="HUD" unique_id=1543051085]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -200.0
+offset_bottom = -150.0
+grow_horizontal = 2
+
+[node name="TextoInteraccion" type="Label" parent="HUD/Interaccion" unique_id=1234696878]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.75, 0.95, 1, 1)
+horizontal_alignment = 1
+
+[node name="Dialogo" type="PanelContainer" parent="HUD" unique_id=479012645]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = -132.0
+offset_right = 430.0
+offset_bottom = -24.0
+
+[node name="Filas" type="VBoxContainer" parent="HUD/Dialogo" unique_id=1345495562]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="NombreDialogo" type="Label" parent="HUD/Dialogo/Filas" unique_id=1851088650]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.55, 0.9, 1, 1)
+text = "Nix"
+
+[node name="TextoDialogo" type="Label" parent="HUD/Dialogo/Filas" unique_id=490292952]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.97, 0.95, 1, 1)
+autowrap_mode = 3
+
+[node name="Dano" type="ColorRect" parent="HUD" unique_id=266432344]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.85, 0.05, 0.1, 0)
+
+[node name="MenuPausa" type="Control" parent="." unique_id=1332711556]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Fondo" type="ColorRect" parent="MenuPausa" unique_id=74228767]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Centro" type="CenterContainer" parent="MenuPausa" unique_id=219299263]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="MenuPausa/Centro" unique_id=1380375348]
+layout_mode = 2
+
+[node name="Contenido" type="VBoxContainer" parent="MenuPausa/Centro/Panel" unique_id=1586825633]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titulo" type="Label" parent="MenuPausa/Centro/Panel/Contenido" unique_id=237776532]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+theme_override_colors/font_color = Color(0.98, 0.8, 0.45, 1)
+text = "Pausa"
+horizontal_alignment = 1
+
+[node name="BotonContinuar" type="Button" parent="MenuPausa/Centro/Panel/Contenido" unique_id=276473511]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 54)
+layout_mode = 2
+text = "Continuar"
+
+[node name="BotonControles" type="Button" parent="MenuPausa/Centro/Panel/Contenido" unique_id=1822931619]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 54)
+layout_mode = 2
+text = "Controles"
+
+[node name="BotonOpciones" type="Button" parent="MenuPausa/Centro/Panel/Contenido" unique_id=1726354819]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 54)
+layout_mode = 2
+text = "Opciones"
+
+[node name="BotonSalirPausa" type="Button" parent="MenuPausa/Centro/Panel/Contenido" unique_id=1791339283]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 54)
+layout_mode = 2
+text = "Salir al menú principal"
+
+[node name="Controles" type="Control" parent="." unique_id=992536675]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Fondo" type="ColorRect" parent="Controles" unique_id=2105493491]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.7)
+
+[node name="Centro" type="CenterContainer" parent="Controles" unique_id=206718147]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Controles/Centro" unique_id=714898636]
+layout_mode = 2
+
+[node name="Contenido" type="VBoxContainer" parent="Controles/Centro/Panel" unique_id=563471698]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titulo" type="Label" parent="Controles/Centro/Panel/Contenido" unique_id=1079622933]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+theme_override_colors/font_color = Color(0.98, 0.8, 0.45, 1)
+text = "Controles"
+horizontal_alignment = 1
+
+[node name="Tabla" type="GridContainer" parent="Controles/Centro/Panel/Contenido" unique_id=1252143143]
+layout_mode = 2
+theme_override_constants/h_separation = 36
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="Tecla" type="Label" parent="Controles/Centro/Panel/Contenido/Tabla" unique_id=1285372305]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.98, 0.8, 0.45, 1)
+text = "W A S D / Flechas"
+
+[node name="Accion" type="Label" parent="Controles/Centro/Panel/Contenido/Tabla" unique_id=347997701]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.97, 0.95, 1, 1)
+text = "Moverse"
+
+[node name="@Label@11" type="Label" parent="Controles/Centro/Panel/Contenido/Tabla" unique_id=1672870211]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.98, 0.8, 0.45, 1)
+text = "Mouse"
+
+[node name="@Label@12" type="Label" parent="Controles/Centro/Panel/Contenido/Tabla" unique_id=1582343353]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.97, 0.95, 1, 1)
+text = "Mover la cámara"
+
+[node name="@Label@13" type="Label" parent="Controles/Centro/Panel/Contenido/Tabla" unique_id=848970549]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.98, 0.8, 0.45, 1)
+text = "Espacio"
+
+[node name="@Label@14" type="Label" parent="Controles/Centro/Panel/Contenido/Tabla" unique_id=121002425]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.97, 0.95, 1, 1)
+text = "Saltar (mantener = más alto)"
+
+[node name="@Label@15" type="Label" parent="Controles/Centro/Panel/Contenido/Tabla" unique_id=751288750]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.98, 0.8, 0.45, 1)
+text = "Espacio en el aire"
+
+[node name="@Label@16" type="Label" parent="Controles/Centro/Panel/Contenido/Tabla" unique_id=1762610943]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.97, 0.95, 1, 1)
+text = "Doble salto (con el Amuleto)"
+
+[node name="@Label@17" type="Label" parent="Controles/Centro/Panel/Contenido/Tabla" unique_id=1229462126]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.98, 0.8, 0.45, 1)
+text = "Clic izquierdo / J"
+
+[node name="@Label@18" type="Label" parent="Controles/Centro/Panel/Contenido/Tabla" unique_id=730295111]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.97, 0.95, 1, 1)
+text = "Lanzar un orbe de luz"
+
+[node name="@Label@19" type="Label" parent="Controles/Centro/Panel/Contenido/Tabla" unique_id=718230420]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.98, 0.8, 0.45, 1)
+text = "E"
+
+[node name="@Label@20" type="Label" parent="Controles/Centro/Panel/Contenido/Tabla" unique_id=1071562547]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.97, 0.95, 1, 1)
+text = "Comprar en el Santuario de Nix"
+
+[node name="@Label@21" type="Label" parent="Controles/Centro/Panel/Contenido/Tabla" unique_id=1236080112]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.98, 0.8, 0.45, 1)
+text = "Esc / P"
+
+[node name="@Label@22" type="Label" parent="Controles/Centro/Panel/Contenido/Tabla" unique_id=2004759373]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.97, 0.95, 1, 1)
+text = "Pausa"
+
+[node name="BotonVolverControles" type="Button" parent="Controles/Centro/Panel/Contenido" unique_id=1448218652]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 54)
+layout_mode = 2
+text = "Volver"
+
+[node name="GameOver" type="Control" parent="." unique_id=291534668]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Fondo" type="ColorRect" parent="GameOver" unique_id=1134527139]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.12, 0, 0.03, 0.78)
+
+[node name="Centro" type="CenterContainer" parent="GameOver" unique_id=1100999528]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="GameOver/Centro" unique_id=335509055]
+layout_mode = 2
+
+[node name="Contenido" type="VBoxContainer" parent="GameOver/Centro/Panel" unique_id=1486943076]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titulo" type="Label" parent="GameOver/Centro/Panel/Contenido" unique_id=2023947518]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+theme_override_colors/font_color = Color(1, 0.38, 0.38, 1)
+text = "Fin del juego"
+horizontal_alignment = 1
+
+[node name="Mensaje" type="Label" parent="GameOver/Centro/Panel/Contenido" unique_id=1539183672]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9, 0.85, 0.95, 1)
+text = "Las Sombras te alcanzaron..."
+horizontal_alignment = 1
+
+[node name="PuntajeFinal" type="Label" parent="GameOver/Centro/Panel/Contenido" unique_id=830411014]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.92, 0.75, 1)
+horizontal_alignment = 1
+
+[node name="BotonReintentar" type="Button" parent="GameOver/Centro/Panel/Contenido" unique_id=338758804]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 54)
+layout_mode = 2
+text = "Reintentar nivel"
+
+[node name="BotonMenuGameOver" type="Button" parent="GameOver/Centro/Panel/Contenido" unique_id=1415181003]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 54)
+layout_mode = 2
+text = "Menú principal"
+
+[node name="Victoria" type="Control" parent="." unique_id=771177454]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Fondo" type="ColorRect" parent="Victoria" unique_id=590507202]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.05, 0, 0.72)
+
+[node name="Centro" type="CenterContainer" parent="Victoria" unique_id=705422910]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Victoria/Centro" unique_id=1173953280]
+layout_mode = 2
+
+[node name="Contenido" type="VBoxContainer" parent="Victoria/Centro/Panel" unique_id=97407227]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titulo" type="Label" parent="Victoria/Centro/Panel/Contenido" unique_id=1431253492]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+theme_override_colors/font_color = Color(0.98, 0.8, 0.45, 1)
+text = "¡Fin de la beta!"
+horizontal_alignment = 1
+
+[node name="Mensaje" type="Label" parent="Victoria/Centro/Panel/Contenido" unique_id=1579938303]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.9, 0.92, 1, 1)
+text = "Recuperaste los Ecos de las Ruinas del Amanecer y del Bosque Susurrante.
+La aventura continuará en las Minas de Cristal Oscuro..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Estadisticas" type="Label" parent="Victoria/Centro/Panel/Contenido" unique_id=361362968]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(1, 0.92, 0.75, 1)
+horizontal_alignment = 1
+
+[node name="BotonJugarDeNuevo" type="Button" parent="Victoria/Centro/Panel/Contenido" unique_id=1225101279]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 54)
+layout_mode = 2
+text = "Jugar de nuevo"
+
+[node name="BotonMenuVictoria" type="Button" parent="Victoria/Centro/Panel/Contenido" unique_id=1554225985]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 54)
+layout_mode = 2
+text = "Menú principal"

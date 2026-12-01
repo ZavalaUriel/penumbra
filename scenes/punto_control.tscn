@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/punto_control.gd" id="1_s6pg4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_am5oo"]
+size = Vector3(3, 3, 3)
+
+[sub_resource type="Gradient" id="Gradient_nvcui"]
+colors = PackedColorArray(0.5, 0.48, 0.45, 1, 0.75, 0.72, 0.68, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vph44"]
+seed = 485
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qmnty"]
+noise = SubResource("FastNoiseLite_vph44")
+color_ramp = SubResource("Gradient_nvcui")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jj54f"]
+noise = SubResource("FastNoiseLite_vph44")
+seamless = true
+as_normal_map = true
+bump_strength = 4.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dkpi1"]
+albedo_texture = SubResource("NoiseTexture2D_qmnty")
+roughness = 0.9
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_jj54f")
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w5b4m"]
+top_radius = 0.25
+bottom_radius = 0.35
+height = 1.0
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aubr2"]
+albedo_color = Color(0.45, 0.32, 0.2, 1)
+metallic = 0.7
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_75q2m"]
+bottom_radius = 0.25
+height = 0.3
+radial_segments = 16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_a834d"]
+height = 1.3
+radius = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p5b32"]
+shading_mode = 0
+albedo_color = Color(1, 0.55, 0.15, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ojl8b"]
+radius = 0.28
+height = 0.56
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oq5jt"]
+shading_mode = 0
+albedo_color = Color(1, 0.6, 0.2, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_nrswe"]
+material = SubResource("StandardMaterial3D_oq5jt")
+radius = 0.04
+height = 0.08
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="Curve_rh6q8"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="PuntoControl" type="Area3D" unique_id=1528878018]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_s6pg4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=699007151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_am5oo")
+
+[node name="Pebetero" type="StaticBody3D" parent="." unique_id=1972640266]
+
+[node name="Columna" type="MeshInstance3D" parent="Pebetero" unique_id=1357854304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = SubResource("StandardMaterial3D_dkpi1")
+mesh = SubResource("CylinderMesh_w5b4m")
+
+[node name="Cuenco" type="MeshInstance3D" parent="Pebetero" unique_id=1881269023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+material_override = SubResource("StandardMaterial3D_aubr2")
+mesh = SubResource("CylinderMesh_75q2m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pebetero" unique_id=50450961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("CylinderShape3D_a834d")
+
+[node name="Llama" type="MeshInstance3D" parent="." unique_id=1531661885]
+transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 0, 1.45, 0)
+material_override = SubResource("StandardMaterial3D_p5b32")
+mesh = SubResource("SphereMesh_ojl8b")
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=523968054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+light_color = Color(1, 0.6, 0.3, 1)
+light_energy = 0.0
+omni_range = 7.0
+
+[node name="Chispas" type="CPUParticles3D" parent="." unique_id=676619640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+amount = 20
+mesh = SubResource("SphereMesh_nrswe")
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 1, 0)
+spread = 30.0
+gravity = Vector3(0, 1.5, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.5
+scale_amount_curve = SubResource("Curve_rh6q8")

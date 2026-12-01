@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/nivel_3.gd" id="1_n3"]
+[ext_resource type="AudioStream" path="res://audio/musica_ruinas.wav" id="2_mus"]
+
+[node name="Nivel3" type="Node3D"]
+script = ExtResource("1_n3")
+nombre = "Capítulo 3: Corazón de la Sombra"
+musica = ExtResource("2_mus")
+dialogo_inicial = PackedStringArray("Nix: El Corazón de la Sombra... aquí guarda la Matriarca la última luz.", "Aurora: Tres Ecos más y llegamos a la sala del trono.", "Nix: Las Sombras aquí no dejan caer mucha munición. No dispares de más.")
+recuerdos = PackedStringArray("La ciudadela era una biblioteca de luz: ahí se guardaban los recuerdos más valiosos del reino.", "Velara perdió a su familia en el último eclipse. Nunca volvió a dormir con la luz apagada.", "Un juramento grabado en el muro: «Protegeré la luz aunque tenga que quedarme sola».")
+ecos_extra = 1
+lugares_caja = PackedStringArray("SantuarioNix")
